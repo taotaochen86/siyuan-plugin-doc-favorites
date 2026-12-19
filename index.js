@@ -107,6 +107,10 @@ module.exports = class DocFavoritesPlugin extends Plugin {
     });
     /* ===== 双击 Ctrl 快速建日记 ===== */
     __publicField(this, "onKeyDown", (e) => {
+      /* 思源 3.9 起，表格单元格的 lite 编辑器会把每次 keydown 复制一份重新派发到 .protyle 上
+         （bubbles 到 window），一次 Ctrl 会被我们收到两次 → 误判成双击 Ctrl。
+         只认真实按键（isTrusted），忽略这种合成事件。 */
+      if (!e.isTrusted) return;
       if (e.key === "Escape" && this.diaryModal) {
         this.closeDiaryDialog();
         e.stopPropagation();

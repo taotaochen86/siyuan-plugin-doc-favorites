@@ -1,4 +1,4 @@
-# 文档收藏夹（siyuan-plugin-doc-favorites）v0.2.11
+# 文档收藏夹（siyuan-plugin-doc-favorites）v0.2.12
 
 **简体中文** | [English](#english)
 
@@ -174,7 +174,7 @@ node --check index.js        # 语法自查
 - 仓库根目录就是插件包，`index.js` 是思源加载的入口
 - `package.zip` 里的文件必须在 zip 根层，套一层同名目录会导致集市安装后不加载
 - 版本号四处一致：`plugin.json` 的 `version`、`package.json` 的 `version`、README 标题、Release 的 tag
-- 发布：Release 的 tag 写 `v0.2.11`，附件放 `package.zip`
+- 发布：Release 的 tag 写 `v0.2.12`，附件放 `package.zip`
 - 上架：集市仓库 `siyuan-note/bazaar` 的 `plugins.txt` 加一行 `taotaochen86/siyuan-plugin-doc-favorites`，提 PR 合并后由 Action 自动生成索引；之后日常发版不用再提 PR
 
 ## 10 许可
@@ -185,6 +185,7 @@ MIT License © 2026 ttChen
 
 | 版本 | 主要变化 |
 |---|---|
+| 0.2.12 | 修思源 3.9 表格单元格内误弹窗：单元格编辑器会把每次按键复制一份再派发，一次 Ctrl 被数成两次；现在只认真实按键，忽略合成事件 |
 | 0.2.11 | 笔记本勾选改存插件自己的数据文件（`data/storage/petal/siyuan-plugin-doc-favorites/data.json`），不再依赖浏览器 `localStorage`；重启思源、彻底退出再打开都记得住 |
 | 0.2.10 | 建日记页的笔记本勾选改成即时保存：勾上、取消立刻写进配置，直接关窗也不丢，不再有「保存」按钮 |
 | 0.2.9 | 收藏页取消收藏加了一层保护：先点「编辑」进入编辑态，行尾才出现「取消收藏」；编辑态下点行不再跳转，避免误触 |
@@ -203,7 +204,7 @@ MIT License © 2026 ttChen
 
 ## English
 
-# Doc Favorites (siyuan-plugin-doc-favorites) v0.2.11
+# Doc Favorites (siyuan-plugin-doc-favorites) v0.2.12
 
 **English** | [简体中文](#文档收藏夹siyuan-plugin-doc-favoritesv027)
 
@@ -377,7 +378,7 @@ node --check index.js        # syntax check
 - The repository root **is** the plugin package; `index.js` is the entry SiYuan loads
 - Files inside `package.zip` must sit at the zip root; an extra folder level makes the marketplace install load nothing
 - Keep the version identical in four places: `plugin.json` `version`, `package.json` `version`, the README title, and the Release tag
-- Releasing: tag the Release `v0.2.11` and attach `package.zip`
+- Releasing: tag the Release `v0.2.12` and attach `package.zip`
 - Listing: add one line `taotaochen86/siyuan-plugin-doc-favorites` to `plugins.txt` in `siyuan-note/bazaar` and open a PR; after it merges the Action rebuilds the index, and later releases need no new PR
 
 ## 10 License
@@ -388,6 +389,7 @@ MIT License © 2026 ttChen
 
 | Version | Changes |
 |---|---|
+| 0.2.12 | Fixed a false popup inside SiYuan 3.9 table cells: the cell editor clones every keydown and dispatches it again, so one Ctrl press was counted twice; the plugin now only accepts real (trusted) key events |
 | 0.2.11 | Notebook ticks are stored in the plugin's own data file (`data/storage/petal/siyuan-plugin-doc-favorites/data.json`) instead of browser `localStorage`, so the setting survives a full SiYuan restart |
 | 0.2.10 | Notebook ticks in the Create tab now save immediately: tick or untick writes the setting at once, so closing the window never loses it; the Save button is gone |
 | 0.2.9 | Unstarring in the Favorites tab is now protected: click `Edit` first and only then does every row show `Remove`; rows no longer open documents while in edit mode |
